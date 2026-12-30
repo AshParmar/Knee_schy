@@ -1,4 +1,4 @@
-# Knee Osteoarthritis Severity Assessment: Complete End-to-End Neuro-Fuzzy Pipeline
+﻿# Knee Osteoarthritis Severity Assessment: Complete End-to-End Neuro-Fuzzy Pipeline
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![CUDA](https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://developer.nvidia.com/cuda-zone)
@@ -12,6 +12,21 @@ This pipeline integrates a pre-trained **ResNet18 feature extraction backbone** 
 2. **ResNet18 + Takagi-Sugeno Fuzzy Classifier**
 3. **ResNet18 + Spherical Fuzzy Classifier** ($\mu, \nu, \pi$ on a 3D unit sphere)
 4. **ResNet18 + Neutrosophic Fuzzy Classifier** (Truth $T$, Indeterminacy $I$, Falsity $F$ decomposition)
+
+
+> **Research Status:** Companion codebase for *"Deep Feature Learning with Fuzzy and Neutrosophic Classifiers for Automated Knee Osteoarthritis Severity Grading"* (Sonakshi Vij, **Ashish Kumar**, Oscar Castillo, Jatin, Prince Pathak — *Manuscript in Preparation*).  
+> **Disclaimer:** For academic research and educational use only; not intended for clinical diagnosis.
+
+## Key Ablation Results (Fixed ResNet18 Backbone)
+
+Evaluated on **5,778 training** and **1,656 holdout test** knee radiographs across Kellgren-Lawrence Grades 0–4 (**Grade-4 severe OA = 3% class prevalence**):
+
+| Decision Head | Overall Accuracy | Grade-4 (Severe OA) Recall | Key Observation |
+| :--- | :---: | :---: | :--- |
+| **Baseline Linear (`nn.Linear`)** | 59.06% | 64.7% | Prone to boundary overconfidence on severe minority class |
+| **Takagi-Sugeno Fuzzy** | — | 0.0% | Severe minority class collapse under 3% imbalance |
+| **Spherical Fuzzy** | — | 0.0% | Severe minority class collapse under 3% imbalance |
+| **Neutrosophic Fuzzy (T, I, F)** | **62.20%** | **88.2%** | **+23.5 pp Grade-4 recall** and **+3.14 pp overall accuracy** over Linear baseline |
 
 ---
 
@@ -226,3 +241,4 @@ model = model.to(device)
 
 ## 📄 License
 Distributed under the MIT License.
+
